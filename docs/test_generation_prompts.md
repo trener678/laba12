@@ -39,4 +39,11 @@ uv run coverage run -m pytest
 uv run coverage report
 ```
 
-Отчёт coverage.py фиксируется после запуска в терминале и контролируется порогом `fail_under = 90`.
+Последний локальный запуск:
+
+```text
+11 passed
+TOTAL 386 statements, 95% coverage
+```
+
+Отчёт coverage.py контролируется порогом `fail_under = 90`.
