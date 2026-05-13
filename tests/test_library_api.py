@@ -146,9 +146,24 @@ def test_manual_fine_payment_and_delete_book_guard(client: TestClient, admin_hea
         },
         headers=admin_headers,
     )
-    blocked_delete = client.delete(f"/api/books/{catalog['book_id']}", headers=admin_headers)
+    blocked_active_delete = client.delete(f"/api/books/{catalog['book_id']}", headers=admin_headers)
     client.post(f"/api/loans/{loan.json()['id']}/return", headers=admin_headers)
-    deleted = client.delete(f"/api/books/{catalog['book_id']}", headers=admin_headers)
+    blocked_history_delete = client.delete(f"/api/books/{catalog['book_id']}", headers=admin_headers)
+    clean_book = client.post(
+        "/api/books",
+        json={
+            "title": "Clean deletion",
+            "isbn": "978-clean",
+            "published_year": 2024,
+            "total_copies": 1,
+            "available_copies": 1,
+            "author_id": catalog["author_id"],
+            "category_id": catalog["category_id"],
+        },
+        headers=admin_headers,
+    )
+    deleted = client.delete(f"/api/books/{clean_book.json()['id']}", headers=admin_headers)
 
-    assert blocked_delete.status_code == 409
+    assert blocked_active_delete.status_code == 409
+    assert blocked_history_delete.status_code == 409
     assert deleted.status_code == 204

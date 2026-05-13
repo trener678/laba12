@@ -1,4 +1,5 @@
 from datetime import date
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Query, status
@@ -31,14 +32,17 @@ from library_app.schemas import (
 )
 from library_app.security import create_access_token, hash_password, require_roles, verify_password
 
-app = FastAPI(title="Library Management System", version="0.1.0")
 static_dir = Path(__file__).parent / "static"
-app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 
-@app.on_event("startup")
-def startup() -> None:
+@asynccontextmanager
+async def lifespan(_: FastAPI):
     init_db()
+    yield
+
+
+app = FastAPI(title="Library Management System", version="0.1.0", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 
 def _commit(db: Session, entity):
@@ -166,8 +170,8 @@ def update_book(book_id: int, payload: BookIn, db: Session = Depends(get_db), _:
 @app.delete("/api/books/{book_id}", status_code=204)
 def delete_book(book_id: int, db: Session = Depends(get_db), _: User = Depends(require_roles(Role.librarian, Role.admin))):
     book = _get_or_404(db, Book, book_id)
-    if db.scalar(select(func.count(Loan.id)).where(Loan.book_id == book_id, Loan.status == LoanStatus.active)):
-        raise HTTPException(status_code=409, detail="Book has active loans")
+    if db.scalar(select(func.count(Loan.id)).where(Loan.book_id == book_id)):
+        raise HTTPException(status_code=409, detail="Book has loan history")
     db.delete(book)
     db.commit()
 
