@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library Management</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Система управления библиотекой</p>
+          <h1>Фонд, читатели, выдачи и штрафы</h1>
+        </div>
+        <div class="auth-card">
+          <input id="email" type="email" placeholder="email" value="admin@example.com" />
+          <input id="password" type="password" placeholder="пароль" value="password123" />
+          <input id="fullName" placeholder="ФИО" value="Администратор" />
+          <div class="actions">
+            <button id="registerBtn">Регистрация</button>
+            <button id="loginBtn">Вход</button>
+          </div>
+          <span id="authStatus">Нет токена</span>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <article>
+          <h2>Каталог</h2>
+          <div class="row">
+            <input id="search" placeholder="Поиск по названию или ISBN" />
+            <button id="searchBtn">Найти</button>
+          </div>
+          <ul id="books"></ul>
+        </article>
+
+        <article>
+          <h2>Новая книга</h2>
+          <div class="grid">
+            <input id="authorName" placeholder="Автор" />
+            <input id="categoryName" placeholder="Категория" />
+            <input id="title" placeholder="Название" />
+            <input id="isbn" placeholder="ISBN" />
+            <input id="year" type="number" placeholder="Год" value="2024" />
+            <input id="copies" type="number" placeholder="Экземпляры" value="3" />
+          </div>
+          <button id="createBookBtn">Добавить</button>
+        </article>
+
+        <article>
+          <h2>Отчёт</h2>
+          <button id="reportBtn">Обновить</button>
+          <pre id="report"></pre>
+        </article>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
