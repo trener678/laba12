@@ -1,0 +1,2 @@
+"""Library management application package."""
+
